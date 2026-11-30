@@ -1,5 +1,4 @@
 venv/
-models/*.pkl
 __pycache__/
 .env
 historical_data.csv
