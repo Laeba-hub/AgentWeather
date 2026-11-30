@@ -1,0 +1,25 @@
+name: Hourly Data Ingestion
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Runs at minute 0 of every hour
+  workflow_dispatch: # Allows manual trigger
+
+jobs:
+  run_pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: pip install requests pandas python-dotenv hopsworks
+      - name: Run Data Pipeline
+        env:
+          OPENWEATHER_KEY: ${{ secrets.OPENWEATHER_KEY }}
+          AQICN_KEY: ${{ secrets.AQICN_KEY }}
+          HOPSWORKS_KEY: ${{ secrets.HOPSWORKS_KEY }}
+        run: python test_data.py
