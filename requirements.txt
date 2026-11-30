@@ -1,0 +1,12 @@
+streamlit
+pandas
+requests
+joblib
+langgraph
+langchain-groq
+python-dotenv
+hopsworks
+scikit-learn
+prophet
+shap
+matplotlib
