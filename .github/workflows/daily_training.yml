@@ -11,11 +11,17 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v3
+      
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.10'
+          
       - name: Install dependencies
-        run: pip install pandas scikit-learn prophet joblib numpy
+        run: pip install pandas requests scikit-learn prophet joblib numpy
+        
+      - name: Fetch Historical Data
+        run: python backfill.py
+        
       - name: Run Training Script
         run: python train_model.py
