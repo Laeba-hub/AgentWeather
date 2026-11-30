@@ -66,3 +66,21 @@ if os.path.exists("historical_data.csv"):
     st.line_chart(last_7_days.set_index('timestamp')['temperature_c'])
 else:
     st.warning("No historical data found. Run backfill.py first.")
+st.markdown("---")
+st.subheader("🔍 Model Explainability & EDA")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.write("**EDA: Historical Temperature Trend**")
+    if os.path.exists("eda_temperature.png"):
+        st.image("eda_temperature.png", use_container_width=True)
+    else:
+        st.warning("EDA chart not found. Run explain_model.py first.")
+
+with col2:
+    st.write("**SHAP: Why the model made its prediction**")
+    if os.path.exists("shap_explanation.png"):
+        st.image("shap_explanation.png", use_container_width=True)
+    else:
+        st.warning("SHAP chart not found. Run explain_model.py first.")
