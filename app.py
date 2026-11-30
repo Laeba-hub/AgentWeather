@@ -53,20 +53,6 @@ if st.sidebar.button("Run Agent Pipeline"):
         st.write(f"**Drift Agent:** {final_state['drift_message']}")
 
 st.markdown("---")
-
-# --- 3. HISTORICAL DATA CHART ---
-st.subheader("Historical Temperature (Last 7 Days)")
-if os.path.exists("historical_data.csv"):
-    df = pd.read_csv("historical_data.csv")
-    df['timestamp'] = pd.to_datetime(df['timestamp'])
-    
-    # Get the last 7 days of data for a clean chart
-    last_7_days = df.tail(24 * 7)
-    
-    st.line_chart(last_7_days.set_index('timestamp')['temperature_c'])
-else:
-    st.warning("No historical data found. Run backfill.py first.")
-st.markdown("---")
 st.subheader("🔍 Model Explainability & EDA")
 
 col1, col2 = st.columns(2)
