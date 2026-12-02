@@ -10,3 +10,5 @@ scikit-learn
 prophet
 shap
 matplotlib
+boto3==1.42.77
+botocore==1.42.77
