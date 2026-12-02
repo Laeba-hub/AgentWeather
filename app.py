@@ -20,20 +20,22 @@ st.sidebar.header("Simulate Live Data")
 humidity = st.sidebar.slider("Humidity (%)", 0, 100, 65)
 wind_speed = st.sidebar.slider("Wind Speed (km/h)", 0, 50, 12)
 precipitation = st.sidebar.slider("Precipitation (mm)", 0.0, 10.0, 0.0)
+aqi = st.sidebar.slider("Air Quality Index (AQI)", 0, 300, 50)
 
 if st.sidebar.button("Run Agent Pipeline"):
     with st.spinner("Agents are thinking..."):
         # Run the LangGraph agents
         initial_state = {
-            "humidity": float(humidity),
-            "wind_speed": float(wind_speed),
-            "precipitation_mm": float(precipitation),
-            "forecast_temp": 0.0,
-            "alert_message": "",
-            "drift_message": "",
-            "drift_detected": False,
-            "news_report": ""
-        }
+    "humidity": float(humidity),
+    "wind_speed": float(wind_speed),
+    "precipitation_mm": float(precipitation),
+    "aqi": float(aqi),  # <-- ADD THIS
+    "forecast_temp": 0.0,
+    "alert_message": "",
+    "drift_message": "",
+    "drift_detected": False,
+    "news_report": ""
+}
         
         final_state = agent_app.invoke(initial_state)
         

@@ -14,6 +14,7 @@ class AgentState(TypedDict):
     humidity: float
     wind_speed: float
     precipitation_mm: float
+    aqi: float          # <-- ADD THIS
     forecast_temp: float
     alert_message: str
     drift_message: str
@@ -47,15 +48,27 @@ def forecast_agent(state: AgentState):
 def alert_agent(state: AgentState):
     print("Alert Agent: Checking for hazards...")
     temp = state['forecast_temp']
-    alert = "No hazards detected. Weather is normal."
+    aqi = state.get('aqi', 0) 
     
+    alerts = []
+    
+    # Temperature Rules
     if temp > 40.0:
-        alert = "HAZARD: Extreme Heat Warning! Stay indoors."
+        alerts.append("Extreme Heat Warning! Stay indoors.")
     elif temp < 10.0:
-        alert = "HAZARD: Extreme Cold Warning! Dress warmly."
+        alerts.append("Extreme Cold Warning! Dress warmly.")
         
-    print(f"Alert Agent: {alert}")
-    return {"alert_message": alert}
+    # AQI Rule (Hazardous if AQI > 150)
+    if aqi > 150:
+        alerts.append(f"Air Quality Alert! AQI is {aqi} (Unhealthy). Sensitive groups should stay indoors.")
+        
+    if alerts:
+        final_alert = " | ".join(alerts)
+    else:
+        final_alert = "No hazards detected. Weather is normal."
+        
+    print(f"Alert Agent: {final_alert}")
+    return {"alert_message": final_alert}
 
 # --- 4. DRIFT AGENT ---
 def drift_agent(state: AgentState):
