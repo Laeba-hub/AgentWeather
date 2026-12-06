@@ -18,10 +18,12 @@ jobs:
           python-version: '3.10'
           
       - name: Install dependencies
-        run: pip install pandas requests scikit-learn prophet joblib numpy
+        run: pip install pandas requests scikit-learn prophet joblib numpy hopsworks python-dotenv
         
       - name: Fetch Historical Data
         run: python backfill.py
         
       - name: Run Training Script
+        env:
+          HOPSWORKS_KEY: ${{ secrets.HOPSWORKS_KEY }}
         run: python train_model.py
